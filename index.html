@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кошелев Артём — Контроль эквайринга · Т-Банк</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFDD2D;--yd:#F5C800;--bk:#0C0C0C;--dk:#141414;--cd:#1C1C1C;--br:#2A2A2A;--mu:#666;--tx:#E8E8E8;--wh:#FFFFFF;--fn:'Manrope',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--tx);font-family:var(--fn);font-weight:400;overflow-x:hidden;line-height:1.6}
+.cur{width:10px;height:10px;background:var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cur-r{width:32px;height:32px;border:1.5px solid rgba(255,221,45,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s ease}
+@media(hover:none){.cur,.cur-r{display:none}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(12,12,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--br)}
+.nav-logo{font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--wh)}
+.nav-logo span{color:var(--y)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--mu);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--wh)}
+.nav-cta{background:var(--y);color:var(--bk);padding:8px 20px;font-size:13px;font-weight:700;text-decoration:none;border-radius:6px;transition:background .2s}
+.nav-cta:hover{background:var(--yd)}
+.hero{min-height:100vh;padding:130px 48px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:64px 64px;opacity:.25;pointer-events:none}
+.hero::after{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,221,45,.13) 0%,transparent 70%);pointer-events:none}
+.h-eye{display:inline-flex;align-items:center;gap:8px;background:rgba(255,221,45,.1);border:1px solid rgba(255,221,45,.2);color:var(--y);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:32px;opacity:0;animation:up .7s .1s forwards}
+.h-eye::before{content:'';width:6px;height:6px;background:var(--y);border-radius:50%}
+.h-name{font-size:clamp(48px,7.5vw,100px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--wh);opacity:0;animation:up .8s .25s forwards}
+.h-name em{font-style:normal;color:var(--y)}
+.h-role{margin-top:18px;font-size:clamp(15px,1.8vw,20px);font-weight:400;color:var(--mu);opacity:0;animation:up .8s .4s forwards}
+.h-desc{margin-top:28px;max-width:580px;font-size:16px;line-height:1.78;color:rgba(232,232,232,.68);opacity:0;animation:up .8s .55s forwards}
+.h-act{margin-top:44px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;opacity:0;animation:up .8s .7s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--bk);padding:13px 26px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;transition:all .2s}
+.btn-p:hover{background:var(--yd);transform:translateY(-1px)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--br);color:var(--tx);padding:13px 26px;font-size:14px;font-weight:500;text-decoration:none;border-radius:8px;transition:all .2s}
+.btn-g:hover{border-color:var(--y);color:var(--y)}
+.stats{background:var(--cd);border-top:1px solid var(--br);border-bottom:1px solid var(--br);display:grid;grid-template-columns:repeat(4,1fr)}
+.st{padding:30px 36px;border-right:1px solid var(--br);transition:background .2s}
+.st:last-child{border-right:none}
+.st:hover{background:#222}
+.st-n{font-size:34px;font-weight:800;color:var(--y);line-height:1}
+.st-l{font-size:13px;color:var(--mu);margin-top:6px;line-height:1.45}
+section{padding:88px 48px}
+.sl{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:44px;display:flex;align-items:center;gap:12px}
+.sl::after{content:'';flex:1;max-width:60px;height:1px;background:var(--br)}
+.stit{font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--wh);margin-bottom:18px}
+.sub{font-size:16px;color:rgba(232,232,232,.62);max-width:560px;line-height:1.75;margin-bottom:44px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:0}
+.wc{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:28px;transition:border-color .2s,transform .2s}
+.wc:hover{border-color:rgba(255,221,45,.3);transform:translateY(-2px)}
+.wc.ft{background:rgba(255,221,45,.05);border-color:rgba(255,221,45,.3);grid-column:span 2}
+.wi{width:38px;height:38px;background:rgba(255,221,45,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px}
+.wct{font-size:15px;font-weight:700;color:var(--wh);margin-bottom:8px}
+.wcd{font-size:14px;line-height:1.7;color:rgba(232,232,232,.62)}
+.exl{display:flex;flex-direction:column}
+.exr{display:grid;grid-template-columns:190px 1fr;gap:36px;padding:36px 0;border-bottom:1px solid var(--br)}
+.exr:first-child{border-top:1px solid var(--br)}
+.exr:hover{background:rgba(255,255,255,.01)}
+.exr.ip{background:rgba(255,221,45,.03);border-color:rgba(255,221,45,.18)}
+.ep{font-size:12px;color:var(--mu);font-weight:500}
+.eco{display:inline-block;margin-top:6px;background:var(--cd);border:1px solid var(--br);color:var(--y);font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase}
+.etit{font-size:19px;font-weight:700;color:var(--wh);margin-bottom:10px;letter-spacing:-.01em}
+.eb{list-style:none;display:flex;flex-direction:column;gap:6px}
+.eb li{font-size:14px;color:rgba(232,232,232,.65);line-height:1.65;padding-left:16px;position:relative}
+.eb li::before{content:'—';position:absolute;left:0;color:var(--y);font-size:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--br);border-radius:4px;color:var(--mu);transition:all .2s}
+.tag:hover{border-color:var(--y);color:var(--y)}
+.tag.hl{border-color:rgba(255,221,45,.4);color:var(--y);background:rgba(255,221,45,.06)}
+.ip-badge{display:inline-flex;align-items:center;gap:6px;background:var(--y);color:var(--bk);font-size:10px;font-weight:800;padding:2px 10px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.wng{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:0}
+.wnc{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:26px 22px;transition:border-color .2s}
+.wnc:hover{border-color:rgba(255,221,45,.25)}
+.wnn{font-size:11px;font-weight:700;color:var(--y);letter-spacing:.15em;margin-bottom:10px}
+.wnt{font-size:15px;font-weight:700;color:var(--wh);margin-bottom:7px}
+.wntx{font-size:13px;line-height:1.65;color:rgba(232,232,232,.58)}
+.al{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.atx{font-size:16px;line-height:1.8;color:rgba(232,232,232,.72)}
+.atx p+p{margin-top:18px}
+.afc{display:flex;flex-direction:column;gap:10px}
+.af{display:flex;align-items:flex-start;gap:14px;background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:15px 18px}
+.afi{font-size:19px;flex-shrink:0;margin-top:1px}
+.aft{font-size:13px;color:rgba(232,232,232,.68);line-height:1.5}
+.aft strong{color:var(--wh);font-weight:600}
+.skl{display:grid;grid-template-columns:2fr 1fr;gap:44px;margin-top:0}
+.sg+.sg{margin-top:28px}
+.sgt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+.sps{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13px;font-weight:500;background:var(--cd);border:1px solid var(--br);color:var(--tx);padding:7px 13px;border-radius:6px;transition:all .2s}
+.pill:hover{border-color:rgba(255,221,45,.4);color:var(--y)}
+.pill.hl{background:rgba(255,221,45,.08);border-color:rgba(255,221,45,.35);color:var(--y)}
+.edc{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:26px}
+.edy{font-size:11px;color:var(--y);font-weight:700;letter-spacing:.1em;margin-bottom:7px}
+.edn{font-size:15px;font-weight:700;color:var(--wh);margin-bottom:3px}
+.eds{font-size:13px;color:var(--mu)}
+.cc{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:20px;margin-top:10px}
+.ccn{font-size:14px;font-weight:700;color:var(--wh)}
+.ccs{font-size:12px;color:var(--mu);margin-top:3px}
+.ctsec{background:var(--y);padding:76px 48px;position:relative;overflow:hidden}
+.ctsec::after{content:'HIRE ME';position:absolute;right:-20px;bottom:-50px;font-size:140px;font-weight:800;color:rgba(0,0,0,.06);line-height:1;pointer-events:none;letter-spacing:-.04em}
+.ctt{font-size:clamp(32px,5vw,60px);font-weight:800;color:var(--bk);line-height:1.1;letter-spacing:-.03em;margin-bottom:10px}
+.cts{font-size:16px;color:rgba(0,0,0,.5);margin-bottom:36px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px}
+.ctlk{display:inline-flex;align-items:center;gap:10px;background:var(--bk);color:var(--y);padding:13px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s}
+.ctlk:hover{background:#1a1a1a;transform:translateY(-2px)}
+.ctlk svg{width:17px;height:17px}
+footer{padding:26px 48px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center}
+.fl{font-size:13px;color:var(--mu)}
+.fl strong{color:var(--tx)}
+.fr{font-size:12px;color:var(--mu)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .hero,.ctsec,section{padding-left:20px;padding-right:20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .st{border-right:none;border-bottom:1px solid var(--br)}
+  .wg,.wng{grid-template-columns:1fr}.wc.ft{grid-column:span 1}
+  .exr{grid-template-columns:1fr;gap:10px}
+  .al,.skl{grid-template-columns:1fr;gap:32px}
+  footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<nav>
+  <div class="nav-logo">Артём <span>Кошелев</span></div>
+  <div class="nav-links">
+    <a href="#why">Почему я</a>
+    <a href="#exp">Опыт</a>
+    <a href="#want">Ожидания</a>
+    <a href="#about">О себе</a>
+    <a href="#contact">Связь</a>
+  </div>
+  <a href="#contact" class="nav-cta">Написать</a>
+</nav>
+
+<div class="hero">
+  <div class="h-eye">Кандидат на ротацию · Центр экосистемной безопасности · Т-Банк</div>
+  <h1 class="h-name">Кошелев<br><em>Артём</em></h1>
+  <div class="h-role">Специалист антифрода → Младший специалист группы контроля эквайринга</div>
+  <p class="h-desc">Уже работаю в Т-Банке. Знаю фрод изнутри. И знаю эквайринг изнутри — как мерчант с подключённым терминалом Т-Банка. Хочу расти в том направлении, где мой опыт работает на 100%.</p>
+  <div class="h-act">
+    <a href="#why" class="btn-p">Почему именно я <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#contact" class="btn-g">Написать мне</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="st rv"><div class="st-n">8 мес.</div><div class="st-l">Антифрод в Т-Банке — боевой опыт в команде</div></div>
+  <div class="st rv d1"><div class="st-n">4000+</div><div class="st-l">Документов/мес обрабатывал в ФССП с точностью 100%</div></div>
+  <div class="st rv d2"><div class="st-n">✓ ИП</div><div class="st-l">Подключённый эквайринг Т-Банка — мерчант-опыт изнутри</div></div>
+  <div class="st rv d3"><div class="st-n">21</div><div class="st-l">Год — высокая скорость обучения и энергия</div></div>
+</div>
+
+<section id="why">
+  <div class="sl">Почему именно я</div>
+  <h2 class="stit rv">Я уже понимаю эквайринг лучше<br>большинства кандидатов.</h2>
+  <p class="sub rv">Не потому что читал статьи — а потому что сам подключал терминал, видел онбординг мерчанта и каждый день работаю с подозрительными транзакциями. Вот конкретно, что я принесу команде:</p>
+  <div class="wg">
+    <div class="wc ft rv">
+      <div class="wi">🏦</div>
+      <div class="wct">Мерчант-опыт с реальным терминалом Т-Банка</div>
+      <div class="wcd">Как ИП (BAZZAR MARKET) я подключил торговый эквайринг Т-Банка и прошёл полный онбординг: договор, настройка терминала, первые транзакции, сверка расчётов. Я знаю, как выглядит этот процесс со стороны магазина. Когда буду проверять мерчантов или их сайты — буду понимать их логику и отличать легитимное поведение от подозрительного.</div>
+    </div>
+    <div class="wc rv">
+      <div class="wi">🔍</div>
+      <div class="wct">8 месяцев в боевом антифроде Т-Банка</div>
+      <div class="wcd">Ежедневно работаю с подозрительными операциями, дроп-схемами и компрометацией карт. Умею быстро отделять легитимные транзакции от фрода. Этот навык — прямая основа контроля эквайринга.</div>
+    </div>
+    <div class="wc rv d1">
+      <div class="wi">⚡</div>
+      <div class="wct">Уже в ДНК Т-Банка</div>
+      <div class="wcd">Знаю внутренние системы, процессы и культуру. Не нужно время на адаптацию. Ротация — это рост внутри банка, а не смена работодателя.</div>
+    </div>
+    <div class="wc rv">
+      <div class="wi">📊</div>
+      <div class="wcd">В ФССП обрабатывал 4000+ документов в месяц с точностью 100% в Siebel. Автоматизировал сверку через ВПР. Умею работать с большим потоком данных без ошибок под давлением дедлайнов.</div>
+      <div class="wct">Точность и аналитика</div>
+    </div>
+    <div class="wc rv d1">
+      <div class="wi">🌐</div>
+      <div class="wct">Понимаю интернет-торговлю</div>
+      <div class="wcd">Продаю на Wildberries и Яндекс Маркет. Знаю, как устроена платёжная цепочка онлайн-магазина — полезно при проверке интернет-эквайринга и выявлении запрещённых категорий товаров.</div>
+    </div>
+  </div>
+</section>
+
+<section id="exp" style="background:var(--dk);border-top:1px solid var(--br);border-bottom:1px solid var(--br)">
+  <div class="sl">Опыт работы</div>
+  <div class="exl">
+    <div class="exr rv">
+      <div><div class="ep">Авг 2025 — н.в.</div><div class="eco">Т-Банк</div></div>
+      <div>
+        <div class="etit">Специалист отдела противодействия мошенничеству</div>
+        <ul class="eb">
+          <li>Мониторинг подозрительных операций клиентов в режиме реального времени; выявление компрометации карт и дроп-схем.</li>
+          <li>Принятие оперативных решений по блокировке; работа с клиентами в высокострессовых ситуациях, удержание лояльности при ограничениях.</li>
+          <li>Подготовка отчётности по новым паттернам мошенничества; пополнение базы знаний экосистемы для ускорения работы команды.</li>
+        </ul>
+        <div class="tags"><span class="tag hl">CRM Siebel</span><span class="tag hl">Мониторинг транзакций</span><span class="tag">Дроп-схемы</span><span class="tag">Блокировки</span><span class="tag">Slack · Jira</span></div>
+      </div>
+    </div>
+
+```
+<div class="exr ip rv">
+  <div><div class="ep">2024 — н.в.</div><div class="eco">ИП · BAZZAR MARKET</div></div>
+  <div>
+    <div class="ip-badge">⭐ Ключевой козырь</div>
+    <div class="etit" style="color:var(--y)">Индивидуальный предприниматель</div>
+    <ul class="eb">
+      <li>Подключил торговый эквайринг Т-Банка — прошёл полный онбординг мерчанта: договор эквайринга, настройка терминала, первые транзакции и сверка.</li>
+      <li>Ежедневная работа с платёжным терминалом: приём платежей, контроль расчётного цикла, понимание логики мерчанта.</li>
+      <li>Продажи на Wildberries и Яндекс Маркет — знаю платёжную инфраструктуру интернет-торговли изнутри.</li>
+      <li>Понимаю, зачем мерчанты меняют URL, запрашивают лимиты и как выглядит легитимный онбординг vs подозрительный.</li>
+    </ul>
+    <div class="tags"><span class="tag hl">Эквайринг Т-Банка</span><span class="tag hl">Онбординг мерчанта</span><span class="tag hl">Платёжный терминал</span><span class="tag">Wildberries</span><span class="tag">Яндекс Маркет</span></div>
+  </div>
+</div>
+
+<div class="exr rv">
+  <div><div class="ep">Апр — Июн 2024</div><div class="eco">Яндекс</div></div>
+  <div>
+    <div class="etit">Специалист по подбору персонала</div>
+    <ul class="eb">
+      <li>Систематизация кадровых баз данных; первичные интервью с конверсией воронки 100%.</li>
+      <li>Формирование аналитических отчётов в Excel и Word.</li>
+    </ul>
+    <div class="tags"><span class="tag">Excel · ВПР</span><span class="tag">Аналитика</span><span class="tag">Интервью</span></div>
+  </div>
+</div>
+
+<div class="exr rv">
+  <div><div class="ep">Ноя 2023 — Фев 2024</div><div class="eco">ФССП</div></div>
+  <div>
+    <div class="etit">Оператор по обработке документов</div>
+    <ul class="eb">
+      <li>Обработка 4000+ постановлений в месяц с точностью 100% в системе Siebel.</li>
+      <li>Автоматизация сверки отчётности с помощью ВПР и сложных логических формул.</li>
+    </ul>
+    <div class="tags"><span class="tag">Siebel</span><span class="tag">Excel · ВПР</span><span class="tag">4000+ документов/мес</span></div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<section id="want">
+  <div class="sl">Чего я хочу от ротации</div>
+  <h2 class="stit rv">Мои ожидания —<br>прозрачно и честно.</h2>
+  <div class="wng">
+    <div class="wnc rv"><div class="wnn">01 · Хочу</div><div class="wnt">Расти внутри Т-Банка</div><div class="wntx">Я не ищу другую компанию — хочу развиваться здесь. Контроль эквайринга — логичный следующий шаг после антифрода: глубже экспертиза, новая ответственность, новые задачи.</div></div>
+    <div class="wnc rv d1"><div class="wnn">02 · Хочу</div><div class="wnt">Применить уникальный опыт</div><div class="wntx">У меня редкое сочетание: антифрод-аналитик + действующий мерчант с терминалом Т-Банка. Хочу использовать это для реальной пользы команде.</div></div>
+    <div class="wnc rv d2"><div class="wnn">03 · Хочу</div><div class="wnt">Глубоко изучить эквайринг</div><div class="wntx">Платёжные системы, онбординг мерчантов, интернет-эквайринг, запрещённые категории — хочу освоить профессионально, а не поверхностно.</div></div>
+    <div class="wnc rv"><div class="wnn">04 · Ожидаю</div><div class="wnt">Сложных задач с первого дня</div><div class="wntx">Не боюсь ночных смен и высокого темпа — уже работаю в режиме 24/7. Ожидаю задачи, которые бросают вызов, а не просто клик по кнопкам.</div></div>
+    <div class="wnc rv d1"><div class="wnn">05 · Ожидаю</div><div class="wnt">Поддержки в развитии</div><div class="wntx">Хочу наставника, который поможет разобраться в нюансах эквайринга. Готов учиться быстро — мне нужен только правильный вектор.</div></div>
+    <div class="wnc rv d2"><div class="wnn">06 · Ожидаю</div><div class="wnt">Карьерного трека в ЦЭБ</div><div class="wntx">Вижу себя специалистом, потом старшим в Центре экосистемной безопасности. Ротация — это старт долгосрочного пути, а не разовый шаг.</div></div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--dk);border-top:1px solid var(--br);border-bottom:1px solid var(--br)">
+  <div class="sl">Немного о себе</div>
+  <div class="al">
+    <div>
+      <h2 class="stit rv">Артём, 21 год.<br>Москва.</h2>
+      <div class="atx rv">
+        <p>Влюблён в ДНК Т-Банка с самого начала — именно поэтому пришёл сюда работать, а не в другой банк. Хочу не просто занимать должность, а быть частью чего-то важного: защищать клиентов и делать их опыт лучше.</p>
+        <p>В антифроде понял главное: за каждой транзакцией стоит живой человек. Это меняет отношение к работе — перестаёшь воспринимать её как рутину и начинаешь видеть реальную ценность каждого решения.</p>
+        <p>Параллельно веду собственный бизнес — не ради денег, а чтобы понимать мир с разных сторон. Это напрямую помогает в работе с мерчантами.</p>
+      </div>
+    </div>
+    <div class="afc rv">
+      <div class="af"><div class="afi">🥋</div><div class="aft"><strong>1-й кю каратэ киокушинкай</strong> — железная дисциплина и стрессоустойчивость. Умею работать под максимальным давлением.</div></div>
+      <div class="af"><div class="afi">💻</div><div class="aft"><strong>IT-проект, 1000+ человек</strong> — самостоятельный комьюнити-менеджмент. Понимаю цифровые продукты изнутри.</div></div>
+      <div class="af"><div class="afi">📦</div><div class="aft"><strong>ИП BAZZAR MARKET</strong> — работающий бизнес с реальным эквайрингом Т-Банка. Не теория — практика.</div></div>
+      <div class="af"><div class="afi">🎓</div><div class="aft"><strong>Выпуск 2025</strong> — Александровский промышленно-правовой колледж. Диплом получен, голова свежая и незашоренная.</div></div>
+      <div class="af"><div class="afi">📈</div><div class="aft"><strong>Курс Anti-Fraud аналитики (2024)</strong> — целенаправленно прокачивал профессию ещё до работы в банке.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sl">Навыки</div>
+  <div class="skl">
+    <div>
+      <div class="sg rv">
+        <div class="sgt">Эквайринг и антифрод</div>
+        <div class="sps"><span class="pill hl">Мониторинг транзакций</span><span class="pill hl">Эквайринг Т-Банка</span><span class="pill hl">Онбординг мерчанта</span><span class="pill hl">Выявление фрода</span><span class="pill">Дроп-схемы</span><span class="pill">Компрометация карт</span><span class="pill">Блокировки и ограничения</span></div>
+      </div>
+      <div class="sg rv d1">
+        <div class="sgt">Инструменты</div>
+        <div class="sps"><span class="pill hl">CRM Siebel</span><span class="pill">Excel · ВПР · Сводные</span><span class="pill">Python (базовый)</span><span class="pill">SQL (базовый)</span><span class="pill">Slack</span><span class="pill">Jira</span></div>
+      </div>
+      <div class="sg rv d2">
+        <div class="sgt">Личные качества</div>
+        <div class="sps"><span class="pill">Логическое мышление</span><span class="pill">Приоритизация задач</span><span class="pill">Стрессоустойчивость</span><span class="pill">Внимание к деталям</span><span class="pill">Высокая обучаемость</span><span class="pill">Инициативность</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="edc rv"><div class="edy">ВЫПУСК 2025</div><div class="edn">Александровский промышленно-правовой колледж</div><div class="eds">Техническая эксплуатация электромеханического оборудования</div></div>
+      <div class="cc rv d1"><div class="ccn">Anti-Fraud аналитика</div><div class="ccs">Онлайн-курс · 2024</div></div>
+      <div class="cc rv d2"><div class="ccn">Английский язык</div><div class="ccs">Уровень B1 · в процессе</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ctsec" id="contact">
+  <div class="ctt">Давайте<br>поговорим.</div>
+  <div class="cts">Готов к ротации, собеседованию и любым вопросам — пишите удобным способом.</div>
+  <div class="ctl">
+    <a href="tel:+79065612544" class="ctlk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      +7 906 561 2544
+    </a>
+    <a href="https://t.me/artykosh" target="_blank" class="ctlk">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+      @artykosh
+    </a>
+    <a href="mailto:ukoshelev.04@yandex.ru" class="ctlk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      ukoshelev.04@yandex.ru
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="fl"><strong>Кошелев Артём Николаевич</strong> · Младший специалист группы контроля эквайринга · Т-Банк</div>
+  <div class="fr">14.07.2004 · Москва · Готов к ротации</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
